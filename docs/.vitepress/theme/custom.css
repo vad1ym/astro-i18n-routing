@@ -1,0 +1,41 @@
+:root {
+  --vp-c-brand-1: #c96b36;
+  --vp-c-brand-2: #b55a27;
+  --vp-c-brand-3: #df8b4f;
+  --vp-c-brand-soft: rgba(201, 107, 54, 0.14);
+  --vp-home-hero-name-color: transparent;
+  --vp-home-hero-name-background: linear-gradient(120deg, #20150f 0%, #c96b36 38%, #7f3c1e 100%);
+  --vp-home-hero-image-background-image: none;
+}
+
+.dark {
+  --vp-c-brand-1: #f09a62;
+  --vp-c-brand-2: #ffb37f;
+  --vp-c-brand-3: #d37a42;
+  --vp-c-brand-soft: rgba(240, 154, 98, 0.16);
+  --vp-home-hero-name-background: linear-gradient(120deg, #ffe6d0 0%, #f09a62 42%, #ffd3b4 100%);
+  --vp-home-hero-image-background-image: none;
+}
+
+.VPHomeHero .image-container {
+  border-radius: 28px;
+}
+
+.VPHomeHero .image-bg {
+  display: none;
+}
+
+.VPButton.brand {
+  box-shadow: 0 14px 34px rgba(201, 107, 54, 0.22);
+}
+
+.vp-doc table {
+  display: table;
+  width: 100%;
+}
+
+@media (max-width: 640px) {
+  .VPHomeHero .container {
+    padding-top: 24px;
+  }
+}

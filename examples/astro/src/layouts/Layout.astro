@@ -1,0 +1,28 @@
+---
+import type { AlternateUrl } from 'astro-i18n-routing'
+import { getHreflangLinks } from 'astro-i18n-routing'
+
+interface Props {
+  title: string
+  locale: string
+  alternateUrls: AlternateUrl[]
+}
+
+const { title, locale, alternateUrls } = Astro.props
+const hreflangLinks = getHreflangLinks(alternateUrls, 'https://example.com')
+---
+
+<!DOCTYPE html>
+<html lang={locale}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title} | astro-i18n-routing example</title>
+    {hreflangLinks.map(({ hreflang, href }) => (
+      <link rel="alternate" hreflang={hreflang} href={href} />
+    ))}
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

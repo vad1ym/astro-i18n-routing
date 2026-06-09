@@ -1,0 +1,64 @@
+{
+  "name": "astro-i18n-routing",
+  "version": "0.1.31",
+  "description": "Astro integration for i18n routing with locale prefixes and translated URLs",
+  "type": "module",
+  "license": "MIT",
+  "keywords": [
+    "astro",
+    "i18n",
+    "routing",
+    "middleware",
+    "vite"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vad1ym/astro-i18n-routing.git"
+  },
+  "exports": {
+    ".": "./lib/index.ts",
+    "./core/useI18nRoute": "./lib/core/useI18nRoute.ts",
+    "./middleware": "./lib/middleware.ts",
+    "./astro/Link": "./lib/astro/Link.astro"
+  },
+  "files": [
+    "lib"
+  ],
+  "scripts": {
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "docs:dev": "vitepress dev docs",
+    "docs:build": "vitepress build docs",
+    "docs:preview": "vitepress preview docs",
+    "changelog": "changelogen",
+    "changelog:dry": "changelogen --no-output",
+    "release": "changelogen --release",
+    "example:astro": "pnpm --filter example-astro dev",
+    "example:astro:build": "pnpm --filter example-astro build"
+  },
+  "changelog": {
+    "output": false,
+    "types": {
+      "chore": false
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^25.7.0",
+    "@vitest/coverage-v8": "^4.1.6",
+    "astro": "^5.8.0",
+    "changelogen": "^0.6.2",
+    "typescript": "^6.0.3",
+    "vite": "^8.0.12",
+    "vitepress": "^1.6.4",
+    "vitest": "^4.1.6"
+  },
+  "peerDependencies": {
+    "astro": ">=4.0.0"
+  },
+  "packageManager": "pnpm@10.11.0",
+  "dependencies": {
+    "path-to-regexp": "^8.4.2"
+  }
+}

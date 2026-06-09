@@ -1,0 +1,31 @@
+---
+import { useI18nRoute } from '../core/useI18nRoute'
+import type { LocaleCode, LocalizedPathOptions } from '../core/types'
+
+interface Props {
+  to: string
+  locale?: LocaleCode
+  params?: Record<string, string>
+  query?: Record<string, string>
+  absolute?: boolean
+  prefix?: boolean
+  [key: string]: unknown
+}
+
+const { to, locale, params, query, absolute, prefix, ...attrs } = Astro.props
+
+const { localizePath } = useI18nRoute({
+  ...Astro.locals,
+  urlOriginal: Astro.locals.urlOriginal ?? Astro.url.pathname + Astro.url.search,
+})
+
+const options: LocalizedPathOptions = {}
+if (params) options.params = params
+if (query) options.query = query
+if (absolute !== undefined) options.absolute = absolute
+if (prefix !== undefined) options.prefix = prefix
+
+const href = localizePath(to, locale, Object.keys(options).length ? options : undefined)
+---
+
+<a href={href} {...attrs}><slot /></a>

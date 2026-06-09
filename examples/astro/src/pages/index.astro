@@ -1,0 +1,36 @@
+---
+import { useI18nRoute } from 'astro-i18n-routing'
+import Layout from '../layouts/Layout.astro'
+import Link from 'astro-i18n-routing/astro/Link'
+
+const { locale, i18nRoute } = Astro.locals
+const { alternateUrls } = useI18nRoute(Astro.locals)
+---
+
+<Layout title="Home" alternateUrls={alternateUrls} locale={locale}>
+  <h1>{locale === 'ru' ? 'Добро пожаловать' : 'Welcome'}</h1>
+  <p>{locale === 'ru' ? 'Текущий язык' : 'Current locale'}: <strong>{locale}</strong></p>
+
+  <nav>
+    <ul>
+      <li><Link to="/">{locale === 'ru' ? 'Главная' : 'Home'}</Link></li>
+      <li><Link to="/about">{locale === 'ru' ? 'О нас' : 'About'}</Link></li>
+      <li><Link to="/blog/:slug" params={{ slug: 'hello-world' }}>Blog post</Link></li>
+      <li><Link to="/services/:category" params={{ category: 'web' }}>Services</Link></li>
+    </ul>
+  </nav>
+
+  <section>
+    <h2>{locale === 'ru' ? 'Переключить язык' : 'Switch locale'}</h2>
+    <ul>
+      {alternateUrls.map(({ locale: loc, url }) => (
+        <li><a href={url}>{loc}</a></li>
+      ))}
+    </ul>
+  </section>
+
+  <section>
+    <h2>Route info</h2>
+    <pre>{JSON.stringify({ locale, routeKey: i18nRoute.routeKey, logicalUrl: i18nRoute.logicalUrl }, null, 2)}</pre>
+  </section>
+</Layout>
